@@ -1,0 +1,66 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "ignoreUnknown": true
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 100
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended",
+            "a11y": {
+                "noAutofocus": "off",
+                "noSvgWithoutTitle": "off",
+                "noStaticElementInteractions": "off",
+                "useKeyWithClickEvents": "off"
+            },
+            "style": {
+                "noNonNullAssertion": "off"
+            },
+            "nursery": {
+                "useTailwindSortedClasses": {
+                    "level": "warn",
+                    "fix": "safe"
+                }
+            }
+        }
+    },
+    "tailwind": {
+        "stylesheet": "./web/src/index.css",
+        "mergeFunctions": ["cn", "clsx", "cva"]
+    },
+    "overrides": [
+        {
+            "includes": ["**/*.tsx"],
+            "formatter": { "indentWidth": 2 }
+        }
+    ],
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "double"
+        }
+    },
+    "css": {
+        "parser": {
+            "tailwindDirectives": true
+        }
+    },
+    "assist": {
+        "enabled": true,
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    }
+}

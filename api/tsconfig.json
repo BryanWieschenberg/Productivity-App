@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "target": "es2024",
+        "module": "nodenext",
+        "rootDir": "src",
+        "outDir": "dist",
+        "types": ["node"],
+        "strict": true,
+        "verbatimModuleSyntax": true,
+        "erasableSyntaxOnly": true,
+        "rewriteRelativeImportExtensions": true,
+        "skipLibCheck": true
+    },
+    "include": ["src", "shared/src/types.d.ts"]
+}

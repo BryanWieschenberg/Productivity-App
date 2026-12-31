@@ -1,0 +1,27 @@
+{
+    "name": "productivity-app",
+    "author": "bryan-wieschenberg",
+    "version": "1.0.0",
+    "type": "module",
+    "main": "index.js",
+    "packageManager": "pnpm@10.27.0",
+    "scripts": {
+        "dev": "concurrently -n web,api -c yellow,blue \"pnpm --filter web dev\" \"pnpm --filter api dev\"",
+        "build": "pnpm --filter web build && pnpm --filter api build",
+        "start": "pnpm --filter api start",
+        "prod": "pnpm start",
+        "fmt": "biome format web api shared",
+        "fmtw": "biome format --write web api shared",
+        "lint": "biome lint web api shared",
+        "lintw": "biome lint --write web api shared",
+        "check": "biome check web api shared",
+        "checkw": "biome check --write web api shared",
+        "db": "cd api/db && sqlite3"
+    },
+    "keywords": [],
+    "devDependencies": {
+        "@biomejs/biome": "^2.6.10",
+        "concurrently": "^10.1.0",
+        "typescript": "^7.0.2"
+    }
+}
