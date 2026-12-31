@@ -8,7 +8,7 @@ export type Task = {
     sort_order: number | null;
     collapsed: boolean;
     completed: boolean;
-    archive_path: string | null;
+    pre_archive_path: string | null;
     created_at: string;
     updated_at: string;
 };

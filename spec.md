@@ -151,20 +151,20 @@ Mobile long-press (0.5s) starts a drag, so a normal swipe still scrolls:
 
 ### `tasks`
 
-| Column         | Type                    | Description                                                                                            |
-| -------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |
-| `id`           | `INTEGER = Auto`        | PK, `tasks.id = 1` is always the Inbox                                                                 |
-| `name`         | `TEXT?`                 | Task name, `NULL` if `link_to_id != NULL`                                                              |
-| `notes`        | `TEXT?`                 | Rich text                                                                                              |
-| `color`        | `TEXT?`                 | Display color, `NULL` uses the default                                                                 |
-| `parent_id`    | `INTEGER?` (`tasks.id`) | Task this one sits under, `NULL` = root. Deleting the parent cascade-deletes this task                 |
-| `link_to_id`   | `INTEGER?` (`tasks.id`) | Task this one's a symlink to. Deleting that task cascade-deletes this one                              |
-| `sort_order`   | `INTEGER?`              | Downward-ascending position among sibling tasks, not global position                                   |
-| `collapsed`    | `INTEGER = 0` (bool)    | Whether its children are hidden in the tree                                                            |
-| `completed`    | `INTEGER = 0` (bool)    | Whether all of a task's occurrences are completed                                                      |
-| `archive_path` | `TEXT?`                 | Where the task lived before archival, in format: `parents.join("/")` (copied & escaped), `NULL` = root |
-| `created_at`   | `TEXT` (UTC timestamp)  | When the task was created                                                                              |
-| `updated_at`   | `TEXT` (UTC timestamp)  | When the task was last changed                                                                         |
+| Column             | Type                    | Description                                                                                            |
+| ------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| `id`               | `INTEGER = Auto`        | PK, `tasks.id = 1` is always the Inbox                                                                 |
+| `name`             | `TEXT?`                 | Task name, `NULL` if `link_to_id != NULL`                                                              |
+| `notes`            | `TEXT?`                 | Rich text                                                                                              |
+| `color`            | `TEXT?`                 | Display color, `NULL` uses the default                                                                 |
+| `parent_id`        | `INTEGER?` (`tasks.id`) | Task this one sits under, `NULL` = root. Deleting the parent cascade-deletes this task                 |
+| `link_to_id`       | `INTEGER?` (`tasks.id`) | Task this one's a symlink to. Deleting that task cascade-deletes this one                              |
+| `sort_order`       | `INTEGER?`              | Downward-ascending position among sibling tasks, not global position                                   |
+| `collapsed`        | `INTEGER = 0` (bool)    | Whether its children are hidden in the tree                                                            |
+| `completed`        | `INTEGER = 0` (bool)    | Whether all of a task's occurrences are completed                                                      |
+| `pre_archive_path` | `TEXT?`                 | Where the task lived before archival, in format: `parents.join("/")` (copied & escaped), `NULL` = root |
+| `created_at`       | `TEXT` (UTC timestamp)  | When the task was created                                                                              |
+| `updated_at`       | `TEXT` (UTC timestamp)  | When the task was last changed                                                                         |
 
 ### `deadlines`
 
@@ -237,7 +237,7 @@ Mobile long-press (0.5s) starts a drag, so a normal swipe still scrolls:
 
 ## Milestones
 
-- [ ] **Tree**: CRUD, UI, header, basic dialog. No complete/skip yet
+- [ ] **Tree**: CRUD, UI, header, basic dialog. No complete/skip/restore yet
 - [ ] **Calendar**: One-off events & deadlines, expanded dialog b/c of events
 - [ ] **Recurrence**: Rule expansion rules then "This/Following/All" edits
 - [ ] **Background Jobs**: Reminders & backups

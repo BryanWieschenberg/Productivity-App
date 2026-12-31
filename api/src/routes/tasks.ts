@@ -30,8 +30,9 @@ const selectReachable = db.prepare<{ from_id: number | null; to_id: number | nul
 `);
 
 const insertTask = db.prepare<TaskCreate & { now: string }, TaskRow>(`
-    INSERT INTO tasks (name, notes, color, parent_id, link_to_id, sort_order, created_at, updated_at)
-    VALUES(
+    INSERT INTO tasks(
+        name, notes, color, parent_id, link_to_id, sort_order, created_at, updated_at
+    ) VALUES(
         @name, @notes, @color, @parent_id, @link_to_id,
         (SELECT COALESCE(MAX(sort_order), -1) + 1 FROM tasks WHERE parent_id IS @parent_id),
         @now, @now
@@ -54,7 +55,7 @@ const updatePosition = db.prepare<{
     parent_id: number | null;
     insertion_index: number;
 }>(`
-    UPDATE tasks SET parent_id = @id, sort_order = @insertion_index WHERE id = @id
+    UPDATE tasks SET parent_id = @parent_id, sort_order = @insertion_index WHERE id = @id
 `);
 
 const shiftSiblings = db.prepare<{ parent_id: number | null; insertion_index: number }>(`
@@ -65,6 +66,15 @@ const shiftSiblings = db.prepare<{ parent_id: number | null; insertion_index: nu
 const closeGap = db.prepare<[TaskRow]>(`
     UPDATE tasks SET sort_order = sort_order - 1
     WHERE parent_id IS @parent_id AND sort_order > @sort_order
+`);
+
+const reorderAll = db.prepare(`
+    UPDATE tasks SET sort_order = reordered.new_order
+    FROM (
+        SELECT id, ROW_NUMBER() OVER (PARTITION BY parent_id ORDER BY sort_order) - 1 AS new_order
+        FROM tasks WHERE completed = 0
+    ) reordered
+    WHERE tasks.id = reordered.id AND tasks.sort_order != reordered.new_order
 `);
 
 const deleteTask = db.prepare<[number]>(`DELETE FROM tasks WHERE id = ?`);
@@ -85,8 +95,9 @@ const moveTask = db.transaction((id: number, { parent_id, insertion_index }: Tas
 });
 
 const removeTask = db.transaction((id: number) => {
-    closeGap.run(selectTask.get(id) as TaskRow);
+    const { completed } = selectTask.get(id) as TaskRow;
     deleteTask.run(id);
+    if (completed === 0) reorderAll.run();
 });
 
 export const tasksRouter = Router();
@@ -108,11 +119,7 @@ tasksRouter.post("/", (req, res) => {
 tasksRouter.patch("/:id", (req, res) => {
     const updated: TaskUpdate = req.body;
     const curr = selectTask.get(Number(req.params.id)) as TaskRow;
-    const row = updateTask.get({
-        ...curr,
-        ...updated,
-        now: new Date().toISOString(),
-    }) as TaskRow;
+    const row = updateTask.get({ ...curr, ...updated, now: new Date().toISOString() }) as TaskRow;
     res.json(toTask(row));
 });
 
@@ -142,3 +149,6 @@ tasksRouter.delete("/:id", (req, res) => {
     removeTask(id);
     res.sendStatus(204);
 });
+
+// COMPLETE: Set sort_order = NULL for task subtree, then run reorderAll() for links
+// RESTORE: Set sort_order = COALESCE(MAX(sort_order), -1) + 1 within new siblings. If pre_archive_path no longer exists in tree and "Restore full path?" = true, restore parents, else if false, put in Inbox, otherwise put in existing path

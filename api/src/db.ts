@@ -21,7 +21,7 @@ db.exec(`
         sort_order INTEGER,
         collapsed INTEGER NOT NULL DEFAULT 0 CHECK(collapsed IN (0, 1)),
         completed INTEGER NOT NULL DEFAULT 0 CHECK(completed IN (0, 1)),
-        archive_path TEXT,
+        pre_archive_path TEXT,
         created_at TEXT NOT NULL CHECK(created_at LIKE '%Z'),
         updated_at TEXT NOT NULL CHECK(updated_at LIKE '%Z'),
 
@@ -103,11 +103,12 @@ db.exec(`
 
     INSERT OR IGNORE INTO settings(id) VALUES(1);
 
-    INSERT OR IGNORE INTO tasks(id, name, notes, created_at, updated_at)
+    INSERT OR IGNORE INTO tasks(id, name, notes, sort_order, created_at, updated_at)
     VALUES(
         1,
         'Inbox',
         'This is where new tasks appear!',
+        0,
         strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
         strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
     );
