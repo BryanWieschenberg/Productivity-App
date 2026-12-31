@@ -1,1 +1,31 @@
 @import "tailwindcss";
+
+@theme {
+    --color-bg: light-dark(#fafafa, #0b0b0d);
+    --color-sf: light-dark(#ffffff, #171717);
+    --color-sf-hover: light-dark(#f0f0f0, #222222);
+    --color-bd: light-dark(#e2e2e2, #2e2e2e);
+    --color-fg: light-dark(#171717, #ededed);
+    --color-mt: light-dark(#666666, #a0a0a0);
+    --color-ac: light-dark(#0b7a85, #2accd0);
+    --color-ac-hover: light-dark(#096670, #5adde0);
+    --color-ac-fg: light-dark(#ffffff, #0b0b0d);
+}
+
+@layer base {
+    :root {
+        color-scheme: light dark;
+    }
+
+    :root[data-theme="light"] {
+        color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+    }
+
+    body {
+        @apply bg-bg text-fg;
+    }
+}

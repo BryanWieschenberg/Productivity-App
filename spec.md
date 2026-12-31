@@ -237,11 +237,27 @@ Mobile long-press (0.5s) starts a drag, so a normal swipe still scrolls:
 
 ## Milestones
 
-- [ ] **Tree**: CRUD, UI, header, basic dialog. No complete/skip/restore yet
-- [ ] **Calendar**: One-off events & deadlines, expanded dialog b/c of events
-- [ ] **Recurrence**: Rule expansion rules then "This/Following/All" edits
-- [ ] **Background Jobs**: Reminders & backups
-- [ ] **Dragging**: Tree then calendar
+- [ ] **Tree** (No complete/skip/restore yet)
+    - [x] Backend CRUD
+    - [ ] Desktop split-screen draggable divider / Mobile view toggle
+    - [ ] Tree UI
+    - [ ] Frontend CRUD
+    - [ ] Header
+    - [ ] Basic dialog
+- [ ] **Calendar**
+    - [ ] One-off events
+    - [ ] One-off deadlines
+    - [ ] Expanded dialog b/c of events
+- [ ] **Recurrence**
+    - [ ] Rule expansion rules
+    - [ ] "This/Following/All" edits
+- [ ] **Background Jobs**
+    - [ ] Task reminders
+    - [ ] Event reminders
+    - [ ] Backups
+- [ ] **Dragging**
+    - [ ] Tree
+    - [ ] Calendar
 - [ ] **Auth & Deploy**
 - [ ] **Everything Else**
 - [ ] **General Polish**
