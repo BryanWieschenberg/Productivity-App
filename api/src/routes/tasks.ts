@@ -108,9 +108,15 @@ tasksRouter.get("/", (_req, res) => {
 
 tasksRouter.post("/", (req, res) => {
     const body: TaskCreate = req.body;
-    if (body.link_to_id !== null && hasCycle(body.link_to_id, body.parent_id)) {
-        res.status(409).json({ error: "Link would create a cycle" });
-        return;
+    if (body.link_to_id !== null) {
+        const target = selectTask.get(body.link_to_id) as TaskRow;
+        if (target.link_to_id !== null) {
+            res.status(409).json({ error: "Can't link to a link" });
+            return;
+        } else if (hasCycle(body.link_to_id, body.parent_id)) {
+            res.status(409).json({ error: "Link would create a cycle" });
+            return;
+        }
     }
     const row = insertTask.get({ ...body, now: new Date().toISOString() }) as TaskRow;
     res.status(201).json(toTask(row));

@@ -32,3 +32,21 @@
         @apply bg-bg text-fg;
     }
 }
+
+@utility ptr {
+    @apply cursor-pointer;
+}
+
+@layer components {
+    .view {
+        @apply flex h-full flex-col;
+    }
+
+    .view-header {
+        @apply h-12 shrink-0 border-b border-bd;
+    }
+
+    .view-content {
+        @apply flex-1 overflow-auto;
+    }
+}

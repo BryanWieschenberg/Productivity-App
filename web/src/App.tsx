@@ -1,16 +1,18 @@
 import { type PointerEvent, useEffect, useState } from "react";
 import { LuCalendar, LuListTree } from "react-icons/lu";
-import { useIsMobile } from "./hooks/useIsMobile";
+import Calendar from "./components/Calendar";
+import Tree from "./components/Tree";
+import { useIsDesktop } from "./hooks/useIsDesktop";
 import { clamp } from "./lib/helpers";
 
 export default function App() {
   const [desTreePct, setDesTreePct] = useState<number>(() =>
     Number(localStorage.getItem("desTreePct") ?? 40),
   );
-  const [isMobCalendar, setIsMobCalendar] = useState<boolean>(() =>
-    Boolean(localStorage.getItem("isMobCalendar") ?? false),
+  const [isMobCalendar, setIsMobCalendar] = useState<boolean>(
+    () => localStorage.getItem("isMobCalendar") === "true",
   );
-  const isMobile = useIsMobile();
+  const isDesktop = useIsDesktop();
 
   const resizeDesTree = (e: PointerEvent) => {
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
@@ -24,16 +26,16 @@ export default function App() {
   }, [desTreePct, isMobCalendar]);
 
   return (
-    <div className="flex h-dvh">
+    <main className="flex h-dvh">
       <section
-        className={`${isMobCalendar ? "mob:hidden" : ""}`}
-        style={{ width: isMobile ? "100%" : `${desTreePct}%` }}
+        className={isMobCalendar ? "mob:hidden" : ""}
+        style={{ width: isDesktop ? `${desTreePct}%` : "100%" }}
       >
-        Tree
+        <Tree />
       </section>
 
       <div className="flex w-1 flex-col mob:hidden">
-        <div className="h-12 border-b border-bd" />
+        <div className="view-header" />
         <div
           className="flex-1 cursor-col-resize bg-bd duration-200 hover:bg-ac mob:hidden"
           onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
@@ -41,7 +43,9 @@ export default function App() {
         />
       </div>
 
-      <section className={`${isMobCalendar ? "" : "mob:hidden"} flex-1`}>Calendar</section>
+      <section className={`${isMobCalendar ? "" : "mob:hidden"} flex-1`}>
+        <Calendar />
+      </section>
 
       <button
         type="button"
@@ -50,6 +54,6 @@ export default function App() {
       >
         {isMobCalendar ? <LuListTree size={24} /> : <LuCalendar size={24} />}
       </button>
-    </div>
+    </main>
   );
 }

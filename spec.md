@@ -24,16 +24,16 @@
 
 ## Todos
 
-Desktop refers to landscape/high width pixel count viewports, common with desktop screens. Mobile refers to portrait/low width pixel count viewports, common with mobile screens. To be considered mobile, `CSS pixels < 768`
+Desktop refers to landscape/high width pixel count viewports, common w/ desktop screens. Mobile refers to portrait/low width pixel count viewports, common w/ mobile screens. To be considered mobile, `CSS pixels < 768`
 
 - [x] Database schema at [Models](#models) & [db.ts](api/src/db.ts)
-- [ ] Desktop split-screen view with left & right calendar, mobile separate tree/calendar views with a view toggle at BR corner with some margin (so it doesn't interfere with scrolling)
+- [ ] Desktop split-screen view w/ left & right calendar, mobile separate tree/calendar views w/ a view toggle at BR corner w/ some margin (so it doesn't interfere w/ scrolling)
 - [ ] Hamburger pages
     - [ ] Today (shows tasks you're working on today via today's calendar, and tasks due today)
     - [ ] Focus (shows only the current task you're working on via the current event)
     - [ ] Archive (shows completed tasks, sorted by date descending, paginated)
         - [ ] "Show path?" btn, showing or hiding ancestors from each task
-        - [ ] "Restore" btn next to each completed task, with an option to restore full path, or put in Inbox
+        - [ ] "Restore" btn next to each completed task, w/ an option to restore full path, or put in Inbox
         - [ ] "Delete" btn, which permanently deletes that task from the DB
     - [ ] Settings
         - [ ] Backend settings CRUD + auth middleware
@@ -66,7 +66,7 @@ Desktop refers to landscape/high width pixel count viewports, common with deskto
     - [ ] Learn how to handle overlapping events in the UI
     - [ ] Handle overlapping events in the UI
     - [ ] Show task due dates as horizontal lines on the calendar, which can be changed like events
-    - [ ] For deadline horizontal lines, you can choose to move it like any other event, and clicking them opens a preview showing all tasks at that exact deadline, with "Complete" / "Skip", just like the Dialog options. They're always layered above events
+    - [ ] For deadline horizontal lines, you can choose to move it like any other event, and clicking them opens a preview showing all tasks at that exact deadline, w/ "Complete" / "Skip", just like the Dialog options. They're always layered above events
     - [ ] Changing an occurrence: "This occurrence", "This and following occurrences", "This and following occurrences (override exceptions)", "All occurrences", "All occurrences (override exceptions)"
     - [ ] Opacity decreased when an event's start + duration has passed
     - [ ] Horizontal line showing current time
@@ -75,7 +75,7 @@ Desktop refers to landscape/high width pixel count viewports, common with deskto
     - [ ] Make intuitive design for it, in focus automatically
     - [ ] Task "Add Child" btn, "Complete" / "Skip" (completes or skips task occurrences, archives if non-recurring or last occurrence), Save btn, Delete btn, Cancel btn (or Esc)
         - [ ] Completing a parent ONLY completes all children if it's the final deadline occurrence
-    - [ ] Desktop it's a middle card, mobile it covers whole screen, with keyboard moving out of the way when any non-keyboard touch occurs
+    - [ ] Desktop it's a middle card, mobile it covers whole screen, w/ keyboard moving out of the way when any non-keyboard touch occurs
     - [ ] Desktop Lclick to bring up preview (Name, Notes, Color, task "Add Child") of task/event, Rclick to open editor, mobile only supports tap to open editor
     - [ ] Name, Notes, Color, Timezone (deadline, event), Reminders (add many), Date (deadline/event start), Duration (event), RRULE (deadline/event)
         - [ ] Notes are rich text stored as secure HTML
@@ -101,7 +101,7 @@ Desktop refers to landscape/high width pixel count viewports, common with deskto
 
 ### Recurrence
 
-- Recurrence applies to task deadlines (`deadlines.due`) & events as a whole. It's built by creating a sentence, starting with a day/week/month/year entry, then adding additional entries on top. Entries 1-9 are all repeatable:
+- Recurrence applies to task deadlines (`deadlines.due`) & events as a whole. It's built by creating a sentence, starting w/ a day/week/month/year entry, then adding additional entries on top. Entries 1-9 are all repeatable:
 
 | Entry   | Group   | UI format                               | Output                                            | Works with                |
 | ------- | ------- | --------------------------------------- | ------------------------------------------------- | ------------------------- |
@@ -126,16 +126,16 @@ Mobile long-press (0.5s) starts a drag, so a normal swipe still scrolls:
 - [ ] D&D a task to move it & its children to the desired location
     - [ ] Vertical pos picks the gap (between 2 visible rows, or above first/below last)
     - [ ] Horizontal movement picks the depth (starts at task's current depth, and every full `indent` length moved L/R from where the drag started changes it by 1, limited to what the gap allows (MIN: depth of row below or 0 at bottom, MAX: 1 below above row (its child) or 0 at top))
-    - [ ] Preview: a 1-row copy with an accent outline & child count (e.g. "+2") at the chosen gap & depth, with other rows shifting to make room
-        - [ ] Indent guides appear while dragging, with the new parent & its guide in the accent color
-        - [ ] Hidden when it's a noop, with the original shown at full opacity
+    - [ ] Preview: a 1-row copy w/ an accent outline & child count (e.g. "+2") at the chosen gap & depth, w/ other rows shifting to make room
+        - [ ] Indent guides appear while dragging, w/ the new parent & its guide in the accent color
+        - [ ] Hidden when it's a noop, w/ the original shown at full opacity
         - [ ] Hidden when outside the tree
     - [ ] Outside the tree, the preview returns to the original position
 - [ ] Desktop D&D tasks into calendar to create events, mobile D&D a task to the view toggle for 1 second to let a task-associated event be made on the calendar
-- [ ] Mobile D&D a task to an X (cancel) at BL corner with some margin (so it doesn't interfere with scrolling) to cancel a D&D action, only appears when currently dragging
+- [ ] Mobile D&D a task to an X (cancel) at BL corner w/ some margin (so it doesn't interfere w/ scrolling) to cancel a D&D action, only appears when currently dragging
 - [ ] Hovering over a collapsed parent task for 0.5s while dragging expands it
 - [ ] Mobile drag a task to the far reaches of any side scrolls to that side, drag an event U/D does same
-- [ ] D&D on the calendar to create an event with that start + duration
+- [ ] D&D on the calendar to create an event w/ that start + duration
 - [ ] D&D an event to change its start time, keeping its duration
 - [ ] D&D the bottom of an event to change its duration
 - [ ] D&D a deadline label to move that deadline occurrence's date
@@ -146,7 +146,7 @@ Mobile long-press (0.5s) starts a drag, so a normal swipe still scrolls:
 
 ## Models
 
-- Local wall clock datetime + `timezone` (`%Y-%m-%dT%H:%M`) for planned times since zones like `America/New_York` automatically account for DST shifts, something that can't be expressed with an absolute timestamp. Use UTC timestamps (`%Y-%m-%dT%H:%M:%S.000Z`) for things that have already happened
+- Local wall clock datetime + `timezone` (`%Y-%m-%dT%H:%M`) for planned times since zones like `America/New_York` automatically account for DST shifts, something that can't be expressed w/ an absolute timestamp. Use UTC timestamps (`%Y-%m-%dT%H:%M:%S.000Z`) for things that have already happened
 - There's also a `theme` setting, but it's per-device using LocalStorage so nothing's persistently stored
 
 ### `tasks`
@@ -156,7 +156,7 @@ Mobile long-press (0.5s) starts a drag, so a normal swipe still scrolls:
 | `id`               | `INTEGER = Auto`        | PK, `tasks.id = 1` is always the Inbox                                                                 |
 | `name`             | `TEXT?`                 | Task name, `NULL` if `link_to_id != NULL`                                                              |
 | `notes`            | `TEXT?`                 | Rich text                                                                                              |
-| `color`            | `TEXT?`                 | Display color, `NULL` uses the default                                                                 |
+| `color`            | `TEXT?`                 | Display color w/ leading `#` stripped, `NULL` uses the default                                         |
 | `parent_id`        | `INTEGER?` (`tasks.id`) | Task this one sits under, `NULL` = root. Deleting the parent cascade-deletes this task                 |
 | `link_to_id`       | `INTEGER?` (`tasks.id`) | Task this one's a symlink to. Deleting that task cascade-deletes this one                              |
 | `sort_order`       | `INTEGER?`              | Downward-ascending position among sibling tasks, not global position                                   |
@@ -191,23 +191,23 @@ Mobile long-press (0.5s) starts a drag, so a normal swipe still scrolls:
 
 ### `events`
 
-| Column          | Type                        | Description                                                                     |
-| --------------- | --------------------------- | ------------------------------------------------------------------------------- |
-| `id`            | `INTEGER = Auto`            | PK                                                                              |
-| `task_id`       | `INTEGER` (`tasks.id`)      | Task this event's associated with. Deleting the task cascade-deletes its events |
-| `name`          | `TEXT?`                     | Event name, `NULL` to use the task's name                                       |
-| `notes`         | `TEXT?`                     | Rich text                                                                       |
-| `color`         | `TEXT?`                     | Display color, `NULL` uses the default                                          |
-| `start`         | `TEXT` (local datetime)     | Start time. For a recurring event, the first occurrence                         |
-| `duration_mins` | `INTEGER`                   | Length of the event                                                             |
-| `timezone`      | `TEXT` (IANA zone)          | Timezone the event's scheduled in                                               |
-| `rrule`         | `TEXT?` (RRULE)             | Repeat rule, used to create multiple event occurrences                          |
-| `exdates`       | `TEXT = '[]'` (JSON array)  | Skipped occurrences, by original start                                          |
-| `overrides`     | `TEXT = '{}'` (JSON object) | Changed occurrences of format: `{"original start":{changed_fields}}`            |
-| `reminder_mins` | `TEXT = '[]'` (JSON array)  | Time before the start to send each reminder, such as `[1440,60]`                |
-| `reminded_last` | `TEXT` (UTC timestamp)      | All reminders up to this time are handled, to avoid duplicate sends             |
-| `created_at`    | `TEXT` (UTC timestamp)      | When the event was created                                                      |
-| `updated_at`    | `TEXT` (UTC timestamp)      | When the event was last changed                                                 |
+| Column          | Type                        | Description                                                                   |
+| --------------- | --------------------------- | ----------------------------------------------------------------------------- |
+| `id`            | `INTEGER = Auto`            | PK                                                                            |
+| `task_id`       | `INTEGER` (`tasks.id`)      | Task this event's associated w/. Deleting the task cascade-deletes its events |
+| `name`          | `TEXT?`                     | Event name, `NULL` to use the task's name                                     |
+| `notes`         | `TEXT?`                     | Rich text                                                                     |
+| `color`         | `TEXT?`                     | Display color w/ leading `#` stripped, `NULL` uses the default                |
+| `start`         | `TEXT` (local datetime)     | Start time. For a recurring event, the first occurrence                       |
+| `duration_mins` | `INTEGER`                   | Length of the event                                                           |
+| `timezone`      | `TEXT` (IANA zone)          | Timezone the event's scheduled in                                             |
+| `rrule`         | `TEXT?` (RRULE)             | Repeat rule, used to create multiple event occurrences                        |
+| `exdates`       | `TEXT = '[]'` (JSON array)  | Skipped occurrences, by original start                                        |
+| `overrides`     | `TEXT = '{}'` (JSON object) | Changed occurrences of format: `{"original start":{changed_fields}}`          |
+| `reminder_mins` | `TEXT = '[]'` (JSON array)  | Time before the start to send each reminder, such as `[1440,60]`              |
+| `reminded_last` | `TEXT` (UTC timestamp)      | All reminders up to this time are handled, to avoid duplicate sends           |
+| `created_at`    | `TEXT` (UTC timestamp)      | When the event was created                                                    |
+| `updated_at`    | `TEXT` (UTC timestamp)      | When the event was last changed                                               |
 
 ### `settings`
 
@@ -237,10 +237,12 @@ Mobile long-press (0.5s) starts a drag, so a normal swipe still scrolls:
 
 ## Milestones
 
+For each, get the bare implementation working first. Only then, fix any edge cases or bugs.
+
 - [ ] **Tree** (No complete/skip/restore yet)
     - [x] Backend CRUD
-    - [ ] Desktop split-screen draggable divider / Mobile view toggle
-    - [ ] Tree UI
+    - [x] Desktop split-screen draggable divider / Mobile view toggle
+    - [x] Tree UI
     - [ ] Frontend CRUD
     - [ ] Header
     - [ ] Basic dialog
